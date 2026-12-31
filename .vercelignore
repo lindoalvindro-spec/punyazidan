@@ -1,0 +1,8 @@
+gambar *.jpeg
+.git
+.agents
+.vscode
+node_modules
+dist
+dist-ssr
+*.local

@@ -7,9 +7,10 @@ import SplashScreen from './components/SplashScreen';
 import PinScreen from './components/PinScreen';
 import ConstellationScreen from './components/ConstellationScreen';
 import LoveLetter from './components/LoveLetter';
-import BirthdayCake from './components/BirthdayCake';
+import MemoryGalleryScreen from './components/MemoryGalleryScreen';
+import NewYearWishScreen from './components/NewYearWishScreen';
 import OpenWhenScreen from './components/OpenWhenScreen';
-import BirthdayWishCard from './components/BirthdayWishCard';
+import NewYearCard from './components/NewYearCard';
 import ClosingScreen from './components/ClosingScreen';
 import SpotifyPlayer from './components/SpotifyPlayer';
 
@@ -21,7 +22,8 @@ const STAGES = [
   'lotus',
   'constellation',
   'letter',
-  'cake',
+  'memories',
+  'wish',
   'openwhen',
   'wishcard',
   'closing',
@@ -100,7 +102,7 @@ function ChapterBar({ stage }) {
 }
 
 export default function App() {
-  // Opsi B flow: splash → pin → lotus (3D) → constellation → letter → cake → openwhen → wishcard → closing
+  // Flow: splash → pin → lotus (3D) → constellation → letter → memories (7 photos) → wish (2026→2027) → openwhen → wishcard → closing
   const [stage, setStage] = useState('splash');
   const [audioAvailable, setAudioAvailable] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
@@ -191,7 +193,7 @@ export default function App() {
 
       <ChapterBar stage={stage} />
 
-      {/* Subtle chime SFX mute toggle (always discreet in top-left after splash) */}
+      {/* Subtle chime SFX mute toggle */}
       {stage !== 'splash' && (
         <button
           onClick={toggleSfx}
@@ -223,64 +225,68 @@ export default function App() {
 
       <div ref={shellRef} className="app-shell__scroll">
         <div ref={stageRef} className="app-shell__stage-wrap">
-        {stage === 'splash' && (
-          <SplashScreen
-            onStart={() => {
-              unlockSfx();
-              transitionTo('pin');
-            }}
-          />
-        )}
+          {stage === 'splash' && (
+            <SplashScreen
+              onStart={() => {
+                unlockSfx();
+                transitionTo('pin');
+              }}
+            />
+          )}
 
-        {stage === 'pin' && (
-          <PinScreen
-            onUnlock={() => {
-              startAudioFromGesture();
-              transitionTo('lotus');
-            }}
-          />
-        )}
+          {stage === 'pin' && (
+            <PinScreen
+              onUnlock={() => {
+                startAudioFromGesture();
+                transitionTo('lotus');
+              }}
+            />
+          )}
 
-        {stage === 'lotus' && (
-          <Suspense
-            fallback={
-              <div className="stage" style={{ color: 'var(--moon-muted)', fontSize: '0.8rem' }}>
-                <span className="text-serif-italic" style={{ fontSize: '1.1rem' }}>
-                  Menyiapkan langit malam…
-                </span>
-              </div>
-            }
-          >
-            <MidnightLotusScreen onNext={() => transitionTo('constellation')} />
-          </Suspense>
-        )}
+          {stage === 'lotus' && (
+            <Suspense
+              fallback={
+                <div className="stage" style={{ color: 'var(--moon-muted)', fontSize: '0.8rem' }}>
+                  <span className="text-serif-italic" style={{ fontSize: '1.1rem' }}>
+                    Preparing the midnight sky…
+                  </span>
+                </div>
+              }
+            >
+              <MidnightLotusScreen onNext={() => transitionTo('constellation')} />
+            </Suspense>
+          )}
 
-        {stage === 'constellation' && (
-          <ConstellationScreen onComplete={() => transitionTo('letter')} />
-        )}
+          {stage === 'constellation' && (
+            <ConstellationScreen onComplete={() => transitionTo('letter')} />
+          )}
 
-        {stage === 'letter' && (
-          <LoveLetter onNext={() => transitionTo('cake')} />
-        )}
+          {stage === 'letter' && (
+            <LoveLetter onNext={() => transitionTo('memories')} />
+          )}
 
-        {stage === 'cake' && (
-          <BirthdayCake onNext={() => transitionTo('openwhen')} />
-        )}
+          {stage === 'memories' && (
+            <MemoryGalleryScreen onNext={() => transitionTo('wish')} />
+          )}
 
-        {stage === 'openwhen' && (
-          <OpenWhenScreen onNext={() => transitionTo('wishcard')} />
-        )}
+          {stage === 'wish' && (
+            <NewYearWishScreen onNext={() => transitionTo('openwhen')} />
+          )}
 
-        {stage === 'wishcard' && (
-          <BirthdayWishCard
-            onNext={() => transitionTo('closing')}
-            onRestart={() => transitionTo('splash')}
-          />
-        )}
+          {stage === 'openwhen' && (
+            <OpenWhenScreen onNext={() => transitionTo('wishcard')} />
+          )}
 
-        {stage === 'closing' && (
-          <ClosingScreen onRestart={() => transitionTo('splash')} />
-        )}
+          {stage === 'wishcard' && (
+            <NewYearCard
+              onNext={() => transitionTo('closing')}
+              onRestart={() => transitionTo('splash')}
+            />
+          )}
+
+          {stage === 'closing' && (
+            <ClosingScreen onRestart={() => transitionTo('splash')} />
+          )}
         </div>
       </div>
 

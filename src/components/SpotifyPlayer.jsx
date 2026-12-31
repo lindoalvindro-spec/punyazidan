@@ -46,7 +46,7 @@ function VinylDisc({ size = 34, spinning = false }) {
           letterSpacing: '0.02em',
         }}
       >
-        18
+        27
       </div>
     </div>
   );

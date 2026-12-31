@@ -44,13 +44,13 @@ export default function SplashScreen({ onStart }) {
 
   return (
     <div ref={wrapRef} className="stage" style={{ paddingTop: 48, paddingBottom: 48, textAlign: 'center' }}>
-      {/* Delicate Orbital Emblem + Giant 18 */}
+      {/* Delicate Orbital Emblem + Giant 2027 */}
       <div
         ref={(el) => (itemsRef.current[0] = el)}
         style={{
           position: 'relative',
-          width: 220,
-          height: 220,
+          width: 224,
+          height: 224,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -58,7 +58,6 @@ export default function SplashScreen({ onStart }) {
           opacity: 0,
         }}
       >
-        {/* Outer rotating hairline celestial ring */}
         <svg
           className="splash-orbit"
           viewBox="0 0 220 220"
@@ -87,73 +86,73 @@ export default function SplashScreen({ onStart }) {
           <circle cx="28" cy="162" r="2.2" fill="#e3c284" />
         </svg>
 
-        {/* Soft radial moonlight halo */}
         <div
           style={{
             position: 'absolute',
-            width: 158,
-            height: 158,
+            width: 164,
+            height: 164,
             borderRadius: '50%',
             background:
               'radial-gradient(circle, rgba(227, 194, 132, 0.18) 0%, rgba(74, 102, 174, 0.14) 48%, transparent 74%)',
           }}
         />
 
-        {/* Hero Numeral 18 */}
-        <div style={{ position: 'relative', zIndex: 2, lineHeight: 0.9 }}>
+        <div style={{ position: 'relative', zIndex: 2, lineHeight: 0.92 }}>
           <div
             className="gold-shimmer-text"
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: '5.5rem',
+              fontSize: '4.1rem',
               fontWeight: 500,
-              letterSpacing: '0.02em',
+              letterSpacing: '0.03em',
             }}
           >
-            {SITE_CONFIG.age}
+            {SITE_CONFIG.year}
           </div>
           <div
             style={{
-              marginTop: 6,
-              fontSize: '0.62rem',
+              marginTop: 8,
+              fontSize: '0.58rem',
               letterSpacing: '0.28em',
               textTransform: 'uppercase',
               color: 'var(--gold-main)',
-              opacity: 0.85,
+              opacity: 0.88,
             }}
           >
-            L · XVIII
+            NEW YEAR · {SITE_CONFIG.previousYear}→{String(SITE_CONFIG.year).slice(-2)}
           </div>
         </div>
       </div>
 
       {/* Chapter Chip */}
       <div ref={(el) => (itemsRef.current[1] = el)} className="chip" style={{ opacity: 0, marginBottom: 18 }}>
-        <Sparkles size={11} /> Chapter Eighteen
+        <Sparkles size={11} /> Happy New Year {SITE_CONFIG.year}
       </div>
 
       {/* Eyebrow & Name */}
       <div ref={(el) => (itemsRef.current[2] = el)} style={{ opacity: 0, marginBottom: 16 }}>
         <p
           style={{
-            fontSize: '0.74rem',
-            letterSpacing: '0.16em',
+            fontSize: '0.72rem',
+            letterSpacing: '0.15em',
             textTransform: 'uppercase',
             color: 'var(--moon-muted)',
             marginBottom: 8,
           }}
         >
-          Sebuah catatan kecil di bawah langit malam untuk
+          A little note under the midnight sky for
         </p>
         <h1
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '3.6rem',
+            fontSize: '2.55rem',
             fontWeight: 500,
             color: 'var(--moon-pure)',
-            lineHeight: 1.0,
-            letterSpacing: '0.02em',
+            lineHeight: 1.08,
+            letterSpacing: '0.015em',
             textShadow: '0 6px 30px rgba(156, 182, 235, 0.28)',
+            maxWidth: 340,
+            margin: '0 auto',
           }}
         >
           {SITE_CONFIG.recipientName}
@@ -170,7 +169,7 @@ export default function SplashScreen({ onStart }) {
         ref={(el) => (itemsRef.current[4] = el)}
         style={{
           opacity: 0,
-          maxWidth: 320,
+          maxWidth: 326,
           marginBottom: 14,
           padding: '16px 20px',
           borderRadius: 20,
@@ -183,12 +182,12 @@ export default function SplashScreen({ onStart }) {
         <p
           className="text-serif-italic"
           style={{
-            fontSize: '1.16rem',
+            fontSize: '1.14rem',
             lineHeight: 1.55,
             color: 'var(--moon-soft)',
           }}
         >
-          “Selamat sampai di usia delapan belas, {SITE_CONFIG.recipientName}. Ambil waktumu sebentar — halaman ini dibuat pelan-pelan khusus untukmu.”
+          “Happy New Year, {SITE_CONFIG.shortName}. Take a deep breath — halaman kecil ini dibuat pelan-pelan buat merayakan semua perjalananmu di 2026, dan menyambut 2027 dengan hati yang lebih tenang.”
         </p>
       </div>
 
@@ -203,13 +202,13 @@ export default function SplashScreen({ onStart }) {
           marginBottom: 28,
         }}
       >
-        Buka perlahan, dan nikmati ketenangannya.
+        Open it slowly, and enjoy the quiet sky.
       </p>
 
       {/* CTA */}
       <div ref={(el) => (itemsRef.current[6] = el)} style={{ opacity: 0 }}>
         <button className="btn-primary" onClick={handleStart}>
-          Buka Halaman <ArrowRight size={15} />
+          Open Page <ArrowRight size={15} />
         </button>
       </div>
     </div>

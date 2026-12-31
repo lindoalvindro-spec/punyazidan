@@ -8,6 +8,7 @@ function LetterTab() {
   const wrapRef = useRef(null);
   const itemsRef = useRef([]);
   const [showSecret, setShowSecret] = useState(false);
+  const polaroidPhoto = SITE_CONFIG.photos[1]; // memory-4.jpg (holding the wildflower)
 
   useEffect(() => {
     const tl = gsap.timeline();
@@ -42,40 +43,45 @@ function LetterTab() {
         position: 'relative',
       }}
     >
-      {/* Editorial Vintage Postmark Stamp (replaces Polaroid photo) */}
+      {/* Tilted Polaroid Keepsake of memory-4.jpg (wildflower on the trail) */}
       <div
         ref={(el) => (itemsRef.current[0] = el)}
+        className="photo-polaroid"
         style={{
           float: 'right',
           marginLeft: 12,
-          marginBottom: 8,
-          width: 72,
-          height: 72,
-          borderRadius: '50%',
-          border: '1px dashed rgba(227, 194, 132, 0.5)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          transform: 'rotate(8deg)',
-          background: 'rgba(227, 194, 132, 0.05)',
-          color: 'var(--gold-bright)',
+          marginBottom: 10,
+          width: 92,
+          transform: 'rotate(5deg)',
           textAlign: 'center',
-          flexShrink: 0,
+          position: 'relative',
+          padding: '5px 5px 15px',
         }}
       >
-        <span style={{ fontSize: '0.5rem', letterSpacing: '0.16em', opacity: 0.78 }}>CHAPTER</span>
+        <div style={{ width: '100%', aspectRatio: '3 / 4', overflow: 'hidden', borderRadius: 5 }}>
+          <img
+            src={polaroidPhoto.src}
+            alt={polaroidPhoto.title}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: polaroidPhoto.objectPosition,
+            }}
+          />
+        </div>
         <span
           style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: '1.65rem',
-            lineHeight: 0.95,
-            fontWeight: 600,
+            display: 'block',
+            marginTop: 4,
+            fontFamily: 'var(--font-script)',
+            fontSize: '0.68rem',
+            color: '#2c251d',
+            lineHeight: 1,
           }}
         >
-          18
+          along the trail
         </span>
-        <span style={{ fontSize: '0.46rem', letterSpacing: '0.14em', opacity: 0.72 }}>EDITION</span>
       </div>
 
       {/* Salutation */}
@@ -83,26 +89,26 @@ function LetterTab() {
         <h3
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '1.9rem',
+            fontSize: '1.85rem',
             fontWeight: 500,
             color: 'var(--gold-bright)',
             lineHeight: 1.15,
             marginBottom: 4,
           }}
         >
-          {SITE_CONFIG.recipientName},
+          {SITE_CONFIG.shortName},
         </h3>
         <p style={{ fontSize: '0.84rem', color: 'var(--moon-pure)', fontWeight: 500 }}>
-          Selamat ulang tahun yang ke-18.
+          Happy New Year {SITE_CONFIG.year}.
         </p>
       </div>
 
       <p ref={(el) => (itemsRef.current[2] = el)} style={{ marginBottom: 14 }}>
-        Angka ini sering terdengar besar, seolah semuanya harus langsung jelas dan terarah begitu hari ini tiba. Padahal tidak perlu begitu. Tidak apa-apa kalau masih banyak hal yang belum punya jawaban, masih ada rencana yang berubah di tengah jalan, atau hari-hari tertentu terasa lebih berat dari biasanya.
+        2026 feels like it went by so fast, yet so many little things happened along the way — capeknya, ketawanya, perjalanan naik turunnya, sampai momen sederhana yang diam-diam paling susah dilupakan.
       </p>
 
       <p ref={(el) => (itemsRef.current[3] = el)} style={{ marginBottom: 16 }}>
-        Terima kasih sudah bertahan sejauh ini — melewati fase yang mungkin tidak selalu mudah, tetap tumbuh jadi pribadi yang hangat, dan tetap berjalan dengan caramu sendiri.
+        Thank you for surviving every tough day this year and still showing up with that warm smile. Terima kasih sudah tetap jadi {SITE_CONFIG.shortName} yang tulus, tenang, and easy to laugh with — even on the most exhausting days.
       </p>
 
       {/* Highlight Quote */}
@@ -122,22 +128,22 @@ function LetterTab() {
           <p
             className="text-serif-italic"
             style={{
-              fontSize: '1.08rem',
+              fontSize: '1.06rem',
               color: 'var(--gold-bright)',
               lineHeight: 1.55,
             }}
           >
-            “Kamu tidak harus selalu terlihat kuat atau serba tahu. Menjadi Laras yang jujur, yang berani mencoba lagi, dan yang tahu kapan harus istirahat sudah jauh lebih dari cukup.”
+            “You don't need to have all of 2027 figured out tonight. Take it one trail, one quiet step, and one honest day at a time — you're already doing better than you think.”
           </p>
         </div>
       </div>
 
       <p ref={(el) => (itemsRef.current[5] = el)} style={{ marginBottom: 14 }}>
-        Semoga di babak delapan belas ini, dunia memperlakukanmu dengan sedikit lebih lembut. Semoga langkahmu bertemu orang-orang yang tepat, ruang yang membuatmu merasa aman, dan alasan-alasan sederhana untuk tetap tersenyum.
+        Di tahun {SITE_CONFIG.year} ini, semoga dunia memperlakukanmu dengan lebih lembut. May your hard work finally turn into things you're proud of, semoga badanmu selalu sehat, dan semoga kamu selalu punya tempat untuk pulang dan istirahat.
       </p>
 
       <p ref={(el) => (itemsRef.current[6] = el)} style={{ marginBottom: 18 }}>
-        Pelan-pelan saja, ya. Usia 18 bukan perlombaan.
+        No rush, no pressure. Let 2027 unfold gently for you.
       </p>
 
       {/* Sign-off */}
@@ -152,12 +158,12 @@ function LetterTab() {
         <p
           style={{
             fontFamily: 'var(--font-script)',
-            fontSize: '1.55rem',
+            fontSize: '1.52rem',
             color: 'var(--gold-bright)',
             marginBottom: 12,
           }}
         >
-          Selamat bertumbuh, {SITE_CONFIG.recipientName}.
+          Here&apos;s to {SITE_CONFIG.year}, {SITE_CONFIG.shortName}.
         </p>
 
         {/* Secret expandable PS note */}
@@ -178,7 +184,7 @@ function LetterTab() {
               gap: 6,
             }}
           >
-            <MailOpen size={12} /> Ada satu catatan kecil lagi…
+            <MailOpen size={12} /> One little P.S. note…
           </button>
         ) : (
           <div
@@ -194,7 +200,7 @@ function LetterTab() {
               lineHeight: 1.6,
             }}
           >
-            “PS: Tidak penting dari siapa pesan ini datang. Yang penting, ada seseorang yang sungguh-sungguh mendoakan hal baik untukmu malam ini.”
+            “PS: Thank you for every climb, every night laugh, and every quiet moment in 2026. If you ever forget how loved and appreciated you are, please come back and read this again.”
           </div>
         )}
       </div>
@@ -219,24 +225,24 @@ function WishesListTab() {
 
   const hopes = [
     {
-      num: 'RUANG 01',
-      title: 'Berani Memulai',
-      text: 'Semoga kamu selalu punya cukup keberanian untuk mencoba hal-hal yang diam-diam sudah lama kamu inginkan, tanpa terlalu takut pada salah langkah.',
+      num: 'WISH 01',
+      title: 'Steady & Fearless Steps',
+      text: 'Semoga kamu selalu punya keberanian untuk melangkah ke hal-hal baru yang kamu impikan, without overthinking every single detour.',
     },
     {
-      num: 'RUANG 02',
-      title: 'Tenang di Tengah Ramai',
-      text: 'Di antara bisingnya ekspektasi usia dewasa, semoga kamu selalu tahu jalan pulang ke hal-hal yang membuat pikiranmu kembali lega.',
+      num: 'WISH 02',
+      title: 'Peace in the Chaos',
+      text: 'Di tengah padatnya hari dan ekspektasi, may you always find a quiet corner where your mind can finally exhale and feel light again.',
     },
     {
-      num: 'RUANG 03',
-      title: 'Lingkaran yang Tepat',
-      text: 'Semoga kamu dikelilingi orang-orang yang benar-benar mendengarkan, merayakan keberhasilanmu dengan tulus, dan tidak pergi saat kamu sedang lelah.',
+      num: 'WISH 03',
+      title: 'Real & Warm People',
+      text: 'Semoga 2027 terus mempertemukanmu dengan orang-orang yang tulus — yang ikut merayakan menangmu, dan tetap tinggal saat kamu lelah.',
     },
     {
-      num: 'RUANG 04',
-      title: 'Bangga pada Diri Sendiri',
-      text: 'Semoga suatu hari kamu menoleh ke belakang, melihat Laras di usia 18 ini, dan tersenyum karena sadar kamu sudah melakukan yang terbaik.',
+      num: 'WISH 04',
+      title: 'More Summits & Skies',
+      text: 'More trails to hike, more sunsets by the sea, more late-night laughs, and more stories worth keeping together.',
     },
   ];
 
@@ -311,11 +317,11 @@ function PrayersTab() {
   }, []);
 
   const prayers = [
-    'Semoga tubuh dan pikiranmu selalu diberi kesehatan, bahkan di hari-hari yang padat sekalipun.',
-    'Semoga setiap doa kecil yang jarang kamu ceritakan pelan-pelan menemukan jalannya untuk terkabul.',
-    'Semoga kamu selalu dipertemukan dengan kesempatan baik yang sepadan dengan usahamu.',
-    'Semoga hatimu tetap ringan, lembut, dan tidak kehilangan rasa penasaran pada hal-hal indah di depan.',
-    'Semoga di tahun-tahun berikutnya, kamu tetap menemukan banyak hal kecil yang membuatmu bersyukur sudah sampai di sini.',
+    'May your body and mind stay healthy throughout 2027 — even during the busiest weeks (jangan lupa istirahat yang cukup!).',
+    'Semoga setiap doa kecil yang jarang kamu ceritakan ke siapa pun pelan-pelan menemukan jalannya to come true.',
+    'May good opportunities find you easily and reward every effort you quietly put in.',
+    'Semoga hatimu selalu dijaga tetap hangat, sabar, dan nggak kehilangan rasa syukur atas hal-hal kecil.',
+    'And whenever 2027 feels heavy, semoga kamu selalu ingat bahwa kamu nggak harus memikul semuanya sendirian.',
   ];
 
   return (
@@ -408,7 +414,6 @@ export default function LoveLetter({ onNext }) {
       onComplete: () => setOpened(true),
     });
 
-    // 1. Wax seal gently glows & lifts away
     tl.to(sealRef.current, {
       scale: 1.22,
       opacity: 0,
@@ -417,7 +422,6 @@ export default function LoveLetter({ onNext }) {
       ease: 'power2.in',
     });
 
-    // 2. 3D triangular flap folds open backward so rising letter always passes cleanly in front
     tl.to(
       flapRef.current,
       {
@@ -432,7 +436,6 @@ export default function LoveLetter({ onNext }) {
       '-=0.06'
     );
 
-    // 3. Ivory letter sheet slides gracefully upward out of envelope pocket
     tl.to(
       sheetRef.current,
       {
@@ -445,7 +448,6 @@ export default function LoveLetter({ onNext }) {
       '-=0.18'
     );
 
-    // 4. Whole envelope smoothly fades out to hand off to full readable letter
     tl.to(
       envelopeRef.current,
       {
@@ -460,9 +462,9 @@ export default function LoveLetter({ onNext }) {
   };
 
   const tabs = [
-    { id: 'letter', label: 'Surat' },
-    { id: 'hopes', label: '4 Harapan' },
-    { id: 'prayers', label: '5 Doa' },
+    { id: 'letter', label: 'Letter' },
+    { id: 'hopes', label: '4 Wishes' },
+    { id: 'prayers', label: '5 Prayers' },
   ];
 
   return (
@@ -481,7 +483,7 @@ export default function LoveLetter({ onNext }) {
             paddingTop: 32,
           }}
         >
-          {/* Realistic 3D Envelope Assembly (strict z-index stacking) */}
+          {/* Realistic 3D Envelope Assembly */}
           <div
             style={{
               position: 'relative',
@@ -490,7 +492,6 @@ export default function LoveLetter({ onNext }) {
               margin: '0 auto 24px',
             }}
           >
-            {/* Inner envelope back wall */}
             <div
               style={{
                 position: 'absolute',
@@ -502,7 +503,6 @@ export default function LoveLetter({ onNext }) {
               }}
             />
 
-            {/* Hidden Letter Sheet that rises out on open */}
             <div
               ref={sheetRef}
               style={{
@@ -533,7 +533,7 @@ export default function LoveLetter({ onNext }) {
                   marginBottom: 4,
                 }}
               >
-                Chapter Eighteen
+                New Year {SITE_CONFIG.year}
               </span>
               <span
                 style={{
@@ -543,14 +543,13 @@ export default function LoveLetter({ onNext }) {
                   lineHeight: 1.1,
                 }}
               >
-                Untuk {SITE_CONFIG.recipientName}
+                For {SITE_CONFIG.shortName}
               </span>
               <div style={{ width: 42, height: 1, background: 'rgba(143,111,53,0.45)', margin: '8px 0' }} />
               <div style={{ width: '76%', height: 2, borderRadius: 2, background: 'rgba(27,40,82,0.16)', marginBottom: 5 }} />
               <div style={{ width: '60%', height: 2, borderRadius: 2, background: 'rgba(27,40,82,0.12)' }} />
             </div>
 
-            {/* Front envelope side/bottom pocket overlay */}
             <div
               style={{
                 position: 'absolute',
@@ -571,7 +570,6 @@ export default function LoveLetter({ onNext }) {
               </svg>
             </div>
 
-            {/* 3D Hinged Top Flap */}
             <div
               ref={flapRef}
               style={{
@@ -601,7 +599,7 @@ export default function LoveLetter({ onNext }) {
               </svg>
             </div>
 
-            {/* Wax Seal L · XVIII resting on the flap tip */}
+            {/* Wax Seal Z · 2027 */}
             <div
               ref={sealRef}
               className={opening ? '' : 'anim-breathe'}
@@ -634,10 +632,10 @@ export default function LoveLetter({ onNext }) {
                   lineHeight: 0.9,
                 }}
               >
-                L
+                Z
               </span>
-              <span style={{ fontSize: '0.5rem', fontWeight: 700, letterSpacing: '0.16em', marginTop: 2 }}>
-                XVIII
+              <span style={{ fontSize: '0.48rem', fontWeight: 700, letterSpacing: '0.14em', marginTop: 2 }}>
+                2027
               </span>
             </div>
           </div>
@@ -645,22 +643,22 @@ export default function LoveLetter({ onNext }) {
           <h2
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: '2.15rem',
+              fontSize: '2.05rem',
               fontWeight: 500,
               color: 'var(--moon-pure)',
               marginBottom: 4,
             }}
           >
-            Untuk {SITE_CONFIG.recipientName}
+            For {SITE_CONFIG.shortName}
           </h2>
           <p
             className="text-serif-italic"
             style={{ fontSize: '1.05rem', color: 'var(--moon-muted)', marginBottom: 18 }}
           >
-            Pada hari pertamamu di usia delapan belas
+            On our very first night of {SITE_CONFIG.year}
           </p>
 
-          <span className="chip">{opening ? 'Membuka surat…' : 'Ketuk segel untuk membuka'}</span>
+          <span className="chip">{opening ? 'Opening letter…' : 'Tap the seal to open'}</span>
         </div>
       ) : (
         <div
@@ -684,23 +682,23 @@ export default function LoveLetter({ onNext }) {
                   color: 'var(--gold-main)',
                 }}
               >
-                Catatan Malam
+                Midnight Note
               </span>
             </div>
             <h1
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.8rem',
+                fontSize: '1.75rem',
                 fontWeight: 500,
                 color: 'var(--moon-pure)',
                 lineHeight: 1.12,
                 marginBottom: 3,
               }}
             >
-              Selamat 18 Tahun, {SITE_CONFIG.recipientName}
+              Happy New Year {SITE_CONFIG.year}
             </h1>
             <p style={{ fontSize: '0.72rem', color: 'var(--moon-muted)' }}>
-              Beberapa kata yang dititipkan di antara bintang malam
+              A few honest words for {SITE_CONFIG.recipientName}
             </p>
           </div>
 
@@ -751,7 +749,7 @@ export default function LoveLetter({ onNext }) {
           {tab === 'prayers' && <PrayersTab />}
 
           <button className="btn-primary" onClick={onNext} style={{ width: '100%', marginTop: 14 }}>
-            Lanjut ke Lilin ke-18 <ArrowRight size={15} />
+            See Our 2026 Photos <ArrowRight size={15} />
           </button>
         </div>
       )}

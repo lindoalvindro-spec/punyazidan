@@ -455,8 +455,43 @@ body {
   border-radius: 99px;
 }
 
+/* ─── Photo Keepsake & Memory Gallery Helpers ─── */
+.photo-polaroid {
+  background: linear-gradient(180deg, #f8f3e9 0%, #ebe1cf 100%);
+  padding: 6px 6px 18px;
+  border-radius: 10px;
+  box-shadow: 0 12px 26px rgba(2, 5, 16, 0.55);
+  border: 1px solid rgba(255, 250, 238, 0.75);
+}
+
+.photo-polaroid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.gallery-thumb-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-thumb-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@keyframes sparkDrift {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+  50% { transform: translateY(-10px) scale(1.2); opacity: 1; }
+}
+
+.anim-spark {
+  animation: sparkDrift 3.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .sky-star, .shooting-star, .gold-shimmer-text, .anim-float, .anim-breathe, .anim-spin {
+  .sky-star, .shooting-star, .gold-shimmer-text, .anim-float, .anim-breathe, .anim-spin, .anim-spark {
     animation: none !important;
   }
 }

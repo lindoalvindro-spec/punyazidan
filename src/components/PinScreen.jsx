@@ -140,7 +140,7 @@ export default function PinScreen({ onUnlock }) {
             marginBottom: 6,
           }}
         >
-          Halaman Pribadi
+          Private Page
         </h1>
 
         <p
@@ -152,7 +152,7 @@ export default function PinScreen({ onUnlock }) {
             letterSpacing: '0.02em',
           }}
         >
-          Masukkan 6 angka khusus untuk membukanya
+          Masukkan 6 angka khusus to unlock this page
         </p>
 
         {/* PIN Star Dots */}
@@ -214,7 +214,7 @@ export default function PinScreen({ onUnlock }) {
                 width: '100%',
               }}
             >
-              <AlertCircle size={13} /> Belum tepat, coba ulangi pelan-pelan lagi ya.
+              <AlertCircle size={13} /> Not quite right — coba ulangi pelan-pelan ya.
             </div>
           )}
         </div>

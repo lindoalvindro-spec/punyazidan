@@ -5,11 +5,11 @@ import confetti from 'canvas-confetti';
 import { playStarChime, playSparkleChord } from '../utils/soundFx';
 
 const STARS = [
-  { id: 0, x: 46, y: 108, word: 'Hangat' },
-  { id: 1, x: 96, y: 54, word: 'Tulus' },
-  { id: 2, x: 160, y: 34, word: 'Kuat' },
-  { id: 3, x: 224, y: 56, word: 'Tenang' },
-  { id: 4, x: 274, y: 110, word: 'Berharga' },
+  { id: 0, x: 46, y: 108, word: 'Warm' },
+  { id: 1, x: 96, y: 54, word: 'Strong' },
+  { id: 2, x: 160, y: 34, word: 'Kind' },
+  { id: 3, x: 224, y: 56, word: 'Steady' },
+  { id: 4, x: 274, y: 110, word: 'Rare' },
 ];
 
 export default function ConstellationScreen({ onComplete }) {
@@ -120,7 +120,7 @@ export default function ConstellationScreen({ onComplete }) {
             marginBottom: 6,
           }}
         >
-          Rangkai Bintangmu
+          Connect the Stars
         </h2>
 
         <p
@@ -132,8 +132,8 @@ export default function ConstellationScreen({ onComplete }) {
           }}
         >
           {solved
-            ? 'Rasi kecilmu sudah menyala di atas angka delapan belas.'
-            : 'Ketuk titik-titik cahaya untuk membentuk angka 18'}
+            ? 'Your little constellation is glowing above 2027.'
+            : 'Ketuk titik-titik cahaya to light up the year 2027'}
         </p>
 
         {/* Interactive Constellation Canvas */}
@@ -166,9 +166,9 @@ export default function ConstellationScreen({ onComplete }) {
             <span
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '4.8rem',
+                fontSize: '3.6rem',
                 fontWeight: 500,
-                letterSpacing: '0.08em',
+                letterSpacing: '0.06em',
                 color: 'var(--gold-bright)',
                 textShadow: solved
                   ? '0 0 28px rgba(227, 194, 132, 0.72), 0 0 60px rgba(156, 182, 235, 0.38)'
@@ -177,7 +177,7 @@ export default function ConstellationScreen({ onComplete }) {
                 transition: 'text-shadow 0.6s ease',
               }}
             >
-              18
+              2027
             </span>
           </div>
 
@@ -358,19 +358,19 @@ export default function ConstellationScreen({ onComplete }) {
                 fontWeight: 500,
               }}
             >
-              <Check size={14} /> Rasi kecilmu sudah menyala.
+              <Check size={14} /> Your 2027 constellation is lit.
             </div>
             <button className="btn-primary" onClick={onComplete} style={{ width: '100%' }}>
-              Buka Suratnya <ArrowRight size={15} />
+              Open the Letter <ArrowRight size={15} />
             </button>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
             <span style={{ fontSize: '0.7rem', color: 'var(--moon-muted)', letterSpacing: '0.08em' }}>
-              {progress} / {STARS.length} bintang tersambung
+              {progress} / {STARS.length} stars connected
             </span>
             <button className="btn-ghost" onClick={revealAll} style={{ width: '100%' }}>
-              Nyalakan Semua Langsung
+              Light Up All Stars
             </button>
           </div>
         )}

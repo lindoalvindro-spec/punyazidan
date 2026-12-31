@@ -4,8 +4,9 @@ import gsap from 'gsap';
 import confetti from 'canvas-confetti';
 import { SITE_CONFIG } from '../config/site';
 
-export default function BirthdayWishCard({ onNext, onRestart }) {
+export default function NewYearCard({ onNext, onRestart }) {
   const cardRef = useRef(null);
+  const summitPhoto = SITE_CONFIG.photos[0]; // memory-2.jpg (Penanggungan 1653 MDPL)
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 0.05 });
@@ -37,7 +38,7 @@ export default function BirthdayWishCard({ onNext, onRestart }) {
 
   return (
     <div className="stage">
-      <div ref={cardRef} style={{ width: '100%', maxWidth: 366, opacity: 0 }}>
+      <div ref={cardRef} style={{ width: '100%', maxWidth: 368, opacity: 0 }}>
         {/* Keepsake Card Outer Frame */}
         <div
           className="glass"
@@ -53,11 +54,11 @@ export default function BirthdayWishCard({ onNext, onRestart }) {
             style={{
               borderRadius: 20,
               border: '1px solid rgba(227, 194, 132, 0.22)',
-              padding: '24px 20px 22px',
+              padding: '22px 18px 20px',
               textAlign: 'center',
               position: 'relative',
               background:
-                'radial-gradient(circle at 50% 0%, rgba(56, 82, 148, 0.38) 0%, rgba(10, 16, 38, 0.9) 55%, rgba(5, 9, 24, 0.98) 100%)',
+                'radial-gradient(circle at 50% 0%, rgba(56, 82, 148, 0.38) 0%, rgba(10, 16, 38, 0.92) 55%, rgba(5, 9, 24, 0.98) 100%)',
               overflow: 'hidden',
             }}
           >
@@ -67,56 +68,32 @@ export default function BirthdayWishCard({ onNext, onRestart }) {
             <span style={{ position: 'absolute', bottom: 12, left: 14, color: 'rgba(227,194,132,0.5)', fontSize: '0.68rem' }}>✦</span>
             <span style={{ position: 'absolute', bottom: 12, right: 14, color: 'rgba(227,194,132,0.5)', fontSize: '0.68rem' }}>✦</span>
 
-            {/* Double-Ring Editorial Emblem L · 18 */}
+            {/* Arched Keepsake Summit Portrait (Penanggungan 1653 MDPL) */}
             <div
-              className="wish-reveal anim-float"
+              className="wish-reveal"
               style={{
-                position: 'relative',
-                width: 96,
-                height: 96,
+                width: 118,
+                height: 144,
                 margin: '0 auto 14px',
-                borderRadius: '50%',
-                border: '1px solid rgba(227, 194, 132, 0.45)',
-                padding: 6,
-                boxShadow: '0 0 30px rgba(227, 194, 132, 0.14)',
+                borderRadius: '62px 62px 16px 16px',
+                padding: 4,
+                border: '1px solid rgba(227, 194, 132, 0.55)',
+                background: 'rgba(227, 194, 132, 0.08)',
+                boxShadow: '0 10px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(227, 194, 132, 0.14)',
               }}
             >
-              <div
+              <img
+                src={summitPhoto.src}
+                alt={summitPhoto.title}
                 style={{
                   width: '100%',
                   height: '100%',
-                  borderRadius: '50%',
-                  border: '1px dashed rgba(207, 217, 242, 0.3)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background:
-                    'radial-gradient(circle at 35% 30%, rgba(250, 231, 190, 0.14), rgba(11, 18, 42, 0.9))',
+                  objectFit: 'cover',
+                  objectPosition: 'center 42%',
+                  borderRadius: '58px 58px 12px 12px',
+                  display: 'block',
                 }}
-              >
-                <span
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '2.1rem',
-                    fontWeight: 500,
-                    lineHeight: 0.9,
-                    color: 'var(--gold-bright)',
-                  }}
-                >
-                  L
-                </span>
-                <span
-                  style={{
-                    fontSize: '0.52rem',
-                    letterSpacing: '0.24em',
-                    color: 'var(--moon-soft)',
-                    marginTop: 4,
-                  }}
-                >
-                  · {SITE_CONFIG.age} ·
-                </span>
-              </div>
+              />
             </div>
 
             <p
@@ -129,17 +106,17 @@ export default function BirthdayWishCard({ onNext, onRestart }) {
                 marginBottom: 4,
               }}
             >
-              Eighteen Years of Light
+              Happy New Year · {SITE_CONFIG.year}
             </p>
 
             <h1
               className="wish-reveal"
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '2.35rem',
+                fontSize: '1.9rem',
                 fontWeight: 500,
                 color: 'var(--moon-pure)',
-                lineHeight: 1.0,
+                lineHeight: 1.08,
                 marginBottom: 12,
               }}
             >
@@ -151,14 +128,14 @@ export default function BirthdayWishCard({ onNext, onRestart }) {
             <p
               className="wish-reveal text-serif-italic"
               style={{
-                fontSize: '1.02rem',
+                fontSize: '1.0rem',
                 lineHeight: 1.56,
                 color: 'var(--moon-soft)',
                 marginBottom: 16,
                 padding: '0 2px',
               }}
             >
-              “Selamat ulang tahun yang ke-18. Semoga langkahmu di babak baru ini selalu disertai kesehatan, hati yang tenang, mimpi-mimpi yang menemukan jalannya, dan kebahagiaan yang tidak buru-buru pergi.”
+              “Thank you for being one of the brightest parts of 2026. Semoga di tahun 2027 ini langkahmu selalu dimudahkan, your heart stays calm, and every quiet dream you carry finally finds its way home.”
             </p>
 
             <div className="wish-reveal">
@@ -171,16 +148,16 @@ export default function BirthdayWishCard({ onNext, onRestart }) {
                   lineHeight: 1.45,
                 }}
               >
-                Dari seseorang yang selalu mendoakan yang terbaik untukmu
+                From someone who is always cheering for you
               </p>
               <p
                 style={{
                   fontFamily: 'var(--font-script)',
-                  fontSize: '1.45rem',
+                  fontSize: '1.42rem',
                   color: 'var(--gold-bright)',
                 }}
               >
-                Happy 18th Birthday, {SITE_CONFIG.recipientName}
+                Cheers to 2027, {SITE_CONFIG.shortName}
               </p>
             </div>
           </div>
@@ -189,10 +166,10 @@ export default function BirthdayWishCard({ onNext, onRestart }) {
         {/* Actions */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
           <button className="btn-primary" onClick={onNext} style={{ width: '100%', padding: '12px 24px' }}>
-            Lihat Penutup <ArrowRight size={15} />
+            See Closing <ArrowRight size={15} />
           </button>
           <button className="btn-ghost" onClick={onRestart} style={{ padding: '8px 18px', fontSize: '0.75rem' }}>
-            <RotateCcw size={12} /> Ulangi dari Awal
+            <RotateCcw size={12} /> Replay from Start
           </button>
         </div>
       </div>

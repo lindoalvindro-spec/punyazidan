@@ -7,34 +7,34 @@ const ENVELOPES = [
   {
     id: 'tired',
     num: '01',
-    label: 'Buka saat lagi capek',
+    label: 'Open when you feel tired',
     subtitle: 'Untuk hari yang terasa panjang',
     message:
-      'Tarik napas pelan. Taruh sebentar semua yang bukan kewajibanmu hari ini. Dunia masih akan di tempatnya besok — kamu berhak beristirahat.',
+      'Tarik napas pelan, Zidan. Just like resting on your backpack mid-trail, it is completely okay to pause today. Dunia masih di sini besok — you deserve good rest.',
   },
   {
     id: 'doubt',
     num: '02',
-    label: 'Buka saat merasa ragu',
-    subtitle: 'Saat langkah terasa goyah',
+    label: 'Open when you doubt yourself',
+    subtitle: 'Saat langkah terasa berat',
     message:
-      'Ingat berapa banyak hal yang dulu kamu pikir tidak akan bisa kamu lewati — dan lihat kamu sekarang, masih berdiri di sini dan tetap berjalan.',
+      'Remember Penanggungan 1653 MDPL? Look how high you climbed step by step. So many things you thought were too hard in 2026, you already passed them. You are stronger than you realize.',
   },
   {
     id: 'smile',
     num: '03',
-    label: 'Buka saat butuh senyum',
-    subtitle: 'Untuk sedikit cahaya ringan',
+    label: 'Open when you need a smile',
+    subtitle: 'For a tiny spark of joy',
     message:
-      'Semoga di mana pun kamu membaca ini, ada sesuatu yang enak buat dimakan, lagu bagus yang lewat, dan satu kabar kecil yang bikin harimu cerah.',
+      'Semoga hari ini ada makanan enak, lagu favorit yang kebetulan lewat, dan satu kabar baik yang bikin kamu senyum lebar. Keep that signature smile, okay?',
   },
   {
     id: 'alone',
     num: '04',
-    label: 'Buka saat merasa sendirian',
+    label: 'Open when nights feel quiet',
     subtitle: 'Saat malam terasa terlalu sepi',
     message:
-      'Kamu tidak harus melewati semuanya dalam diam. Di bawah langit malam yang sama, selalu ada doa yang diam-diam berpihak padamu.',
+      'You never have to carry everything in silence. Under the very same midnight sky of 2027, there is always a quiet prayer cheering loudly for you.',
   },
 ];
 
@@ -76,7 +76,7 @@ export default function OpenWhenScreen({ onNext }) {
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: 16 }}>
           <div className="chip" style={{ marginBottom: 10 }}>
-            Open When · 4 Amplop
+            Open When · 4 Envelopes
           </div>
           <h2
             style={{
@@ -88,10 +88,10 @@ export default function OpenWhenScreen({ onNext }) {
               marginBottom: 6,
             }}
           >
-            Empat Amplop untuk Nanti
+            Four Envelopes for 2027
           </h2>
           <p style={{ fontSize: '0.76rem', color: 'var(--moon-muted)', lineHeight: 1.5 }}>
-            Simpan halaman ini, dan buka saat kamu membutuhkannya.
+            Keep this page close, and open them whenever you need one.
           </p>
         </div>
 
@@ -187,7 +187,7 @@ export default function OpenWhenScreen({ onNext }) {
                     {env.label}
                   </div>
                   <div style={{ fontSize: '0.67rem', color: 'var(--moon-muted)', lineHeight: 1.4 }}>
-                    {opened ? 'Sudah dibuka · ketuk lagi' : 'Ketuk untuk membuka'}
+                    {opened ? 'Opened · tap again' : 'Tap to open'}
                   </div>
                 </div>
               </button>
@@ -205,11 +205,11 @@ export default function OpenWhenScreen({ onNext }) {
             letterSpacing: '0.05em',
           }}
         >
-          {openedIds.length} / {ENVELOPES.length} amplop sudah dibuka
+          {openedIds.length} / {ENVELOPES.length} envelopes opened
         </p>
 
         <button className="btn-primary" onClick={onNext} style={{ width: '100%' }}>
-          Lihat Kartu Ucapan <ArrowRight size={15} />
+          See 2027 Keepsake Card <ArrowRight size={15} />
         </button>
       </div>
 
@@ -268,7 +268,7 @@ export default function OpenWhenScreen({ onNext }) {
             </button>
 
             <div className="chip" style={{ marginBottom: 14 }}>
-              Amplop {active.num}
+              Envelope {active.num}
             </div>
             <h3
               style={{
@@ -302,7 +302,7 @@ export default function OpenWhenScreen({ onNext }) {
             </p>
 
             <button className="btn-ghost" onClick={() => setActive(null)} style={{ width: '100%' }}>
-              Simpan kembali
+              Close envelope
             </button>
           </div>
         </div>

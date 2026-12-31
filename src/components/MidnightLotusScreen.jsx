@@ -240,7 +240,7 @@ export default function MidnightLotusScreen({ onNext }) {
             textShadow: '0 2px 18px rgba(4, 7, 19, 0.9)',
           }}
         >
-          Untukmu, yang mekar di usia delapan belas.
+          For you, blooming into a brand new 2027.
         </p>
 
         <div ref={nextWrapRef} style={{ opacity: 0, pointerEvents: 'auto' }}>
